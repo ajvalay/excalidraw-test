@@ -8,9 +8,12 @@ import { useAtom } from "../../editor-jotai";
 import { t } from "../../i18n";
 import { useEditorInterface } from "../App";
 import { activeEyeDropperAtom } from "../EyeDropper";
-import { eyeDropperIcon } from "../icons";
+import { eyeDropperIcon, randomColorIcon } from "../icons";
 
-import { activeColorPickerSectionAtom } from "./colorPickerUtils";
+import {
+  activeColorPickerSectionAtom,
+  getRandomColor,
+} from "./colorPickerUtils";
 
 import type { ColorPickerType } from "./colorPickerUtils";
 
@@ -141,6 +144,21 @@ export const ColorInput = ({
               )} — ${KEYS.I.toLocaleUpperCase()} or ${getShortcutKey("Alt")} `}
             >
               {eyeDropperIcon}
+            </div>
+            <div
+              className="excalidraw-random-color-trigger"
+              onClick={() =>
+                onChange(
+                  getRandomColor({
+                    type: colorPickerType,
+                    currentColor: color,
+                  }),
+                )
+              }
+              title={t("colorPicker.randomColor")}
+              aria-label={t("colorPicker.randomColor")}
+            >
+              {randomColorIcon}
             </div>
           </>
         )}

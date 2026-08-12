@@ -1,4 +1,7 @@
 import {
+  COLOR_PALETTE,
+  DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX,
+  DEFAULT_ELEMENT_STROKE_COLOR_INDEX,
   isTransparent,
   MAX_CUSTOM_COLORS_USED_IN_CANVAS,
 } from "@excalidraw/common";
@@ -40,6 +43,50 @@ export const colorPickerHotkeyBindings = [
   ["a", "s", "d", "f", "g"],
   ["z", "x", "c", "v", "b"],
 ].flat();
+
+// vivid hues used for the random color picker (excludes transparent, white,
+// black, gray & bronze so the generated color is always a recognizable hue)
+const RANDOM_COLOR_HUES: ColorPickerColor[] = [
+  "red",
+  "pink",
+  "grape",
+  "violet",
+  "blue",
+  "cyan",
+  "teal",
+  "green",
+  "yellow",
+  "orange",
+];
+
+/**
+ * Picks a random palette color appropriate for the given picker type. Strokes
+ * get the darker default shade while backgrounds get the lighter one, matching
+ * the palette defaults. Avoids returning `currentColor` so each click yields a
+ * visibly different color.
+ */
+export const getRandomColor = ({
+  type,
+  currentColor,
+}: {
+  type: ColorPickerType;
+  currentColor?: string | null;
+}): string => {
+  const shadeIndex =
+    type === "elementStroke"
+      ? DEFAULT_ELEMENT_STROKE_COLOR_INDEX
+      : DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX;
+
+  const colors = RANDOM_COLOR_HUES.map(
+    (hue) => (COLOR_PALETTE[hue] as unknown as string[])[shadeIndex],
+  );
+
+  // avoid returning the current color so each click yields a visible change
+  const candidates = colors.filter((color) => color !== currentColor);
+  const pool = candidates.length > 0 ? candidates : colors;
+
+  return pool[Math.floor(Math.random() * pool.length)];
+};
 
 export const isCustomColor = ({
   color,

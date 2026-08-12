@@ -1976,6 +1976,20 @@ export const eyeDropperIcon = createIcon(
   tablerIconProps,
 );
 
+// tabler dice-5
+export const randomColorIcon = createIcon(
+  <g strokeWidth={1.25}>
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"></path>
+    <path d="M9.5 8.5l0 .01"></path>
+    <path d="M14.5 8.5l0 .01"></path>
+    <path d="M9.5 13.5l0 .01"></path>
+    <path d="M14.5 13.5l0 .01"></path>
+    <path d="M12 11l0 .01"></path>
+  </g>,
+  tablerIconProps,
+);
+
 export const frameToolIcon = createIcon(
   <g strokeWidth={1.5}>
     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
